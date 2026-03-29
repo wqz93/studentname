@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试教师数据</title>
+</head>
+<body>
+    <h1>测试教师数据</h1>
+    <div id="output"></div>
+    <script>
+        // 检查本地存储中的教师数据
+        const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+        const output = document.getElementById('output');
+        
+        output.innerHTML = '<h2>教师列表：</h2>';
+        
+        if (teachers.length === 0) {
+            output.innerHTML += '<p>本地存储中没有教师数据</p>';
+        } else {
+            teachers.forEach(teacher => {
+                output.innerHTML += `<p>姓名: ${teacher.name}, 账号: ${teacher.username}, 密码: ${teacher.password}</p>`;
+            });
+        }
+        
+        // 检查特定账号
+        const testUsername = 'xm15359888605';
+        const testPassword = 'Xm123456';
+        
+        const foundTeacher = teachers.find(t => t.username === testUsername && t.password === testPassword);
+        
+        output.innerHTML += '<h2>测试结果：</h2>';
+        if (foundTeacher) {
+            output.innerHTML += `<p style="color: green;">账号 ${testUsername} 存在，密码正确！</p>`;
+        } else {
+            output.innerHTML += `<p style="color: red;">账号 ${testUsername} 不存在或密码错误！</p>`;
+        }
+        
+        // 检查是否有该账号但密码不同
+        const foundByUsername = teachers.find(t => t.username === testUsername);
+        if (foundByUsername) {
+            output.innerHTML += `<p>找到账号 ${testUsername}，但密码是: ${foundByUsername.password}</p>`;
+        }
+    </script>
+</body>
+</html>

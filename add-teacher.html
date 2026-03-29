@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加教师账号</title>
+</head>
+<body>
+    <h1>添加教师账号</h1>
+    <button onclick="addTestTeacher()">添加测试账号 xm15359888605</button>
+    <div id="result"></div>
+    
+    <script>
+        function addTestTeacher() {
+            const result = document.getElementById('result');
+            
+            // 获取现有教师数据
+            const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+            
+            // 检查账号是否已存在
+            const existing = teachers.find(t => t.username === 'xm15359888605');
+            
+            if (existing) {
+                result.innerHTML = '<p style="color: orange;">账号已存在，密码：' + existing.password + '</p>';
+            } else {
+                // 添加新教师
+                const newTeacher = {
+                    id: Date.now(),
+                    name: '潘凤真',
+                    username: 'xm15359888605',
+                    password: 'Xm123456',
+                    phone: '15359888605',
+                    type: '教师',
+                    department: '教育部门'
+                };
+                
+                teachers.push(newTeacher);
+                localStorage.setItem('teachers', JSON.stringify(teachers));
+                
+                result.innerHTML = '<p style="color: green;">账号添加成功！账号：xm15359888605，密码：Xm123456</p>';
+            }
+        }
+    </script>
+</body>
+</html>
